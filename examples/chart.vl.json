@@ -1,0 +1,51 @@
+{
+  "description": "Выручка по годам",
+  "data": {
+    "values": [
+      {
+        "Год": "2022",
+        "Выручка": 12.4
+      },
+      {
+        "Год": "2023",
+        "Выручка": 15.1
+      },
+      {
+        "Год": "2024",
+        "Выручка": 18.7
+      },
+      {
+        "Год": "2025",
+        "Выручка": 21.3
+      }
+    ]
+  },
+  "mark": {
+    "type": "bar",
+    "color": "#1f1f1f"
+  },
+  "encoding": {
+    "x": {
+      "field": "Год",
+      "type": "ordinal",
+      "title": "Год"
+    },
+    "y": {
+      "field": "Выручка",
+      "type": "quantitative",
+      "title": "Выручка, млн ₽"
+    }
+  },
+  "config": {
+    "axis": {
+      "labelFontSize": 13,
+      "titleFontSize": 14,
+      "gridColor": "#d9d9d9",
+      "domainColor": "#1f1f1f",
+      "tickColor": "#1f1f1f"
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}

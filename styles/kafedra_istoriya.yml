@@ -1,0 +1,57 @@
+# Курсовая по истории: оформление по примерам кафедры (ХГПУ, 2026)
+# Times New Roman 14, интервал 1,5, поля 30/15/20/20, отступ 1,25 см.
+# Заголовки глав — по центру, прописными, полужирные; подразделы — по центру, полужирные.
+style:
+  name: kafedra_istoriya
+  description: "Курсовая по истории: ТNR 14, 1,5 интервала, поля 30/15/20/20, заголовки глав и подразделов по центру"
+  version: 1
+  base: gost_7.32
+
+  defaults:
+    font: {family: "Times New Roman", size: 14, color: "#000000"}
+    typography:
+      nbsp_units: true
+      nbsp_initials: true
+      decimal_comma: true
+      dash_normalize: true
+      thin_space_thousands: false
+      quotes: ru
+      hyphenation: true
+
+  subtypes:
+    heading.1:
+      align: center
+      caps: true
+      bold: true
+      first_line: 0
+      page_break_before: true
+      keep_with_next: true
+      hyphenation: false
+      space_before: 0
+      space_after: 0
+      blank_after: 1
+    heading.2:
+      align: center
+      first_line: 0
+      caps: false
+      bold: true
+      numbered: true
+      line_spacing: 1.5
+      page_break_before: false
+      keep_with_next: true
+      hyphenation: false
+      space_before: 0
+      space_after: 0
+      blank_before: 1
+      blank_after: 1
+
+  constraints:
+    bibliography:
+      min_sources: 10
+
+  counters:
+    figure:
+      sep: " – "
+    table:
+      sep: " – "
+      word_letter_spacing: 0

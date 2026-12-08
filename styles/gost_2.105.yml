@@ -1,0 +1,237 @@
+# Пресет оформления по ГОСТ Р 2.105-2019 (ЕСКД, «Общие требования к текстовым
+# документам»), базовый. Формат описан в ФОРМАТ_ФАЙЛА_СТИЛЕЙ.md. Значения
+# привязаны к пунктам ГОСТ (в комментариях). Самодостаточный пресет (base: null);
+# структура и часть значений — как в gost_7.32.yml, дельта — по ГОСТ 2.105.
+
+style:
+  name: gost_2.105
+  description: ГОСТ Р 2.105-2019 (ЕСКД), базовый пресет с рамкой ГОСТ 2.104
+  version: 1
+  base: null
+
+  # --- Документ: шрифт + типографика (5.1, 6.1) ---
+  defaults:
+    font: {family: "Times New Roman", size: 14, color: "#000000"}   # 5.1: TNR, чёрный, ≥12 пт
+    typography:
+      nbsp_units: true            # неразрывный пробел перед единицами/%/° (ГОСТ 8.417)
+      nbsp_initials: true
+      decimal_comma: true         # 0,75
+      dash_normalize: true        # дефис / – / —
+      thin_space_thousands: true  # 100 000
+      quotes: ru                  # «ёлочки»/„лапки“
+      hyphenation: true           # в тексте — да; в заголовках/подписях — выкл. ниже
+
+  # --- Ось «как выглядит»: подтипы ---
+  subtypes:
+    body: {align: justify, first_line: 1.25cm, line_spacing: 1.5, space_before: 0, space_after: 0}
+
+    # Структурные заголовки (6.6.2): по центру, полужирные, с новой страницы,
+    # без точки; в отличие от 7.32 — НЕ прописными (caps: false).
+    # Отбивка — СВОБОДНОЙ СТРОКОЙ (6.6.2: ниже одна, выше не менее одной).
+    heading.0:
+      {align: center, caps: false, bold: true, size: 14, line_spacing: 1.5,
+       page_break_before: true, keep_with_next: true, hyphenation: false, blank_after: 1}
+
+    # Заголовки разделов/подразделов (6.6.3): с абзацного отступа, с прописной,
+    # полужирные, без точки; разделы (уровень 1) — крупнее основного текста.
+    heading.1:
+      {align: justify, first_line: 1.25cm, bold: true, numbered: true, size: 16, line_spacing: 1.5,
+       page_break_before: true, keep_with_next: true, hyphenation: false,
+       space_before: 0, space_after: 0, blank_after: 1}   # 6.6.2: раздел — с новой страницы
+    heading.2:
+      {inherit: "heading.1", size: 14, page_break_before: false, blank_before: 1, blank_after: 1}
+    heading.3:
+      {inherit: "heading.2"}
+
+    # Рисунки и листинги: пустая строка перед объектом/подписью и после подписи.
+    # У рисунка подпись СНИЗУ, у листинга — СВЕРХУ (см. caption.*).
+    figure:  {align: center, line_spacing: 1.0, blank_before: 1, keep_with_next: true}
+    listing: {align: left, line_spacing: 1.0, blank_after: 1}
+
+    # Подписи. ГОСТ использует «—» (длинное тире) в примерах; многострочные — 1,0
+    caption.table:   {align: left,   first_line: 0, line_spacing: 1.5, hyphenation: false,
+                      keep_with_next: true, space_before: 0, space_after: 0, blank_before: 1}
+    caption.table_cont: {inherit: "caption.table", italic: true, blank_before: 0}
+    caption.figure:  {align: center, first_line: 0, line_spacing: 1.5, hyphenation: false,
+                      keep_lines: true, space_before: 0, space_after: 0, blank_after: 1}
+    caption.listing: {align: left,   first_line: 0, line_spacing: 1.5, hyphenation: false,
+                      keep_with_next: true, space_before: 0, space_after: 0, blank_before: 1}
+
+    # Формулы: по центру, номер (N) справа — через counters.formula.
+    # 6.10.1: выше и ниже формулы — не менее одной СВОБОДНОЙ СТРОКИ (не 6 pt):
+    # настоящие пустые абзацы, как в 7.32 6.8.1.
+    formula_line: {align: center, line_spacing: 1.5, blank_before: 1, blank_after: 1}
+    formula_def:  {align: left, first_line: 1.25cm, line_spacing: 1.5}              # «где» с абзаца
+
+    # Перечисления: маркеры/отступы — в блоке lists; здесь только общие атрибуты
+    list.dash:  {align: justify, line_spacing: 1.5}
+    list.alpha: {align: justify, line_spacing: 1.5}
+    list.num:   {align: justify, line_spacing: 1.5}
+    list.roman: {align: justify, line_spacing: 1.5}
+
+    # Термины и сокращения: слева без абзацного отступа, через тире, без точки в конце
+    term:   {align: justify, first_line: 0, line_spacing: 1.5}
+    abbrev: {align: justify, first_line: 0, line_spacing: 1.5}
+    # Нормативные ссылки (6.11.3): статья списка — как статья терминов
+    normref: {align: justify, first_line: 1.25cm, line_spacing: 1.5}
+
+    # Реферат: статистика — с абзацного отступа; ключевые слова — ПРОПИСНЫМИ без отступа
+    abstract_stats: {align: justify, first_line: 1.25cm, line_spacing: 1.5}
+    keywords:       {align: justify, first_line: 0, caps: true, line_spacing: 1.5}
+
+    note:    {align: justify, first_line: 1.25cm, line_spacing: 1.5, size: 12}        # с абзацного отступа
+    # Пример (ГОСТ 2.105): оформляется как примечание, но полужирным курсивом.
+    example: {inherit: "note", bold: true, italic: true}
+    footnote: {align: justify, first_line: 1.25cm, line_spacing: 1.0, size: 12}   # сноска
+    quote: {align: justify, first_line: 1.25cm, indent_left: 1.25cm, italic: true, line_spacing: 1.5}
+
+    # Список источников: с абзацного отступа; нумерация «N.» — через behavior
+    bib_entry: {align: justify, first_line: 1.25cm, line_spacing: 1.5}
+
+    # Заголовок приложения — ОДИН абзац из двух строк (для одной записи
+    # оглавления уровня 1). Абзацные атрибуты и символы обозначения
+    # «Приложение Х» берутся отсюда (наследует heading.0, в т.ч. ПРОПИСНЫЕ);
+    # название — appendix_title.
+    appendix_heading: {inherit: "heading.0"}
+    # Название приложения (2-я строка шапки). Отдельный, настраиваемый
+    # пункт: по умолчанию как структурный заголовок, но НЕ прописными.
+    appendix_title: {inherit: "heading.0", caps: false}
+
+    # Таблицы (6.8.22): шрифт допускается меньше основного; межстрочный 1,0;
+    # значения выравнивают по центру графы — и по ширине, и по высоте строки.
+    table.data:    {size: 12, line_spacing: 1.0, align: center, cell_valign: center}
+    table.header:  {inherit: "table.data", bold: true, align: center}   # шапка таблицы (1-я строка)
+
+    # Пропуск после таблицы: пустой абзац-спейсер; высота = кегль + интервал после.
+    # Убрать этот подтип — пропуск отключается.
+    table.after:   {size: 12, line_spacing: 1.0, space_before: 0, space_after: 6pt}
+
+    # Текст оглавления (записи TOC 1/2/3). Настраиваются шрифт/кегль/интервал/перед-после
+    # (одинаково для уровней); левый отступ уровня N = indent_left + indent_step × (N−1).
+    toc.entry:     {size: 14, line_spacing: 1.0, space_before: 0, space_after: 0,
+                    indent_left: 0, indent_step: 1.25cm}   # отступ уровня N = база + шаг × (N−1)
+
+  # --- Ось «поведение»: семейства подписываемых объектов ---
+  counters:
+    figure:
+      {word: "Рисунок", sep: " – ", position: below, scheme: continuous, start: 1,
+       caption_subtype: "caption.figure", ref_template: "рисунке {n}"}
+    table:
+      {word: "Таблица", sep: " – ", position: above, scheme: continuous, start: 1,
+       caption_subtype: "caption.table", ref_template: "таблице {n}",
+       word_letter_spacing: 2pt,       # разрядка слова «Таблица»
+       split_over_pages: true,
+       continuation_template: "Продолжение таблицы {n}",
+       continuation_last_template: "Окончание таблицы {n}",
+       caption_layout: grid,
+       continuation_last: true, continuation_subtype: "caption.table_cont"}
+    listing:
+      {word: "Листинг", sep: " – ", position: above, scheme: continuous, start: 1,
+       caption_subtype: "caption.listing", ref_template: "листинге {n}"}
+    formula:
+      {position: right_paren, scheme: continuous, start: 1, ref_template: "формуле ({n})"}
+
+  # --- Перечисления: – / а) / 1) / I) ---
+  lists:
+    dash:
+      levels:
+        1: {marker: "–",    indent: 1.25cm, hanging: 0.5cm}
+        2: {marker: "{a})", indent: 1.75cm, hanging: 0.5cm}
+        3: {marker: "{1})", indent: 2.25cm, hanging: 0.5cm}
+      end: ";"
+      last_end: "."
+
+    # 4-й уровень вложенности перечислений — римские цифры.
+    # Ключ levels — это b.level блока (4), а не позиция внутри схемы: так же,
+    # как «dash» индексируется 1/2/3 по фактическому уровню вложенности.
+    roman:
+      levels:
+        4: {marker: "{I})", indent: 2.75cm, hanging: 0.5cm}
+      end: ";"
+      last_end: "."
+
+  # --- Примечания/примеры: одиночное vs группа ---
+  notes:
+    word_single: "Примечание"
+    word_plural: "Примечания"
+    sep: " – "
+    letter_spacing: 2pt
+    grouped: true
+  examples:
+    word_single: "Пример"
+    word_plural: "Примеры"
+    sep: " – "
+    grouped: true
+
+  # --- Вводные фразы структурных разделов: термины (7.32 5.5.2), сокращения
+  # (7.32 5.6.1), нормативные ссылки (формат 2.105 6.11.3). «документе»
+  # заменяется стилем под вид работы. ---
+  terms:
+    lead: "В настоящем документе применяют следующие термины с соответствующими определениями:"
+  abbreviations:
+    lead: "В настоящем документе применяют следующие сокращения и обозначения:"
+  normative_refs:
+    lead: "В настоящем документе использованы нормативные ссылки на следующие документы:"
+
+  # --- Параметры страницы: рамка ГОСТ 2.104 по умолчанию ---
+  sections:
+    default_page:
+      size: A4
+      orientation: portrait
+      margins: {l: 30mm, r: 15mm, t: 20mm, b: 25mm}          # снизу — зазор под штамп
+      number: {show: true, pos: frame, start: 1, different_first: true}
+      frame:
+        kind: gost_form
+    title_page:
+      size: A4
+      orientation: portrait
+      margins: {l: 30mm, r: 15mm, t: 20mm, b: 20mm}
+      number: {show: false, different_first: true}            # на титуле номер не ставят
+    # size не задаём: альбомная секция наследует формат документа от
+    # default_page, меняется только ориентация (иначе A3 → A4 в альбоме).
+    landscape_page:
+      orientation: landscape
+      margins: {l: 20mm, r: 20mm, t: 30mm, b: 15mm}
+      number: {show: true, pos: bottom_center}
+
+  # --- Ось «поведение»: ограничения разделов ---
+  constraints:
+    abstract:
+      require: ["abstract_stats", "keywords"]
+      forbid: ["table", "image", "math", "code"]
+      max_chars: 2400
+      warn_chars: 1800
+      keywords_count: {min: 5, max: 15}
+    introduction:
+      forbid: ["table", "image", "math", "code"]
+      max_chars: 6000
+      warn_chars: 5000
+    conclusion:
+      forbid: ["table", "image", "math", "code"]
+      max_chars: 6000
+      warn_chars: 4000
+    terms:          {forbid: ["table", "image", "math", "code"]}
+    abbreviations:  {forbid: ["table", "image", "math", "code"]}
+    normative_refs: {forbid: ["table", "image", "math", "code"]}
+    toc:            {forbid: ["table", "image", "math", "code"]}
+    bibliography:
+      forbid: ["table", "image", "math", "code"]
+      min_sources: 15
+    appendix:
+      reset_counters: true
+      letter_numbering: true
+
+  # --- Ось «поведение»: переключатели правил валидатора ---
+  # Все правила уровня gost-warning; false отключает правило в этом стиле.
+  validation:
+    ref_unresolved: true      # {ref:id} без цели
+    caption_missing: true     # рисунок без подписи
+    mention_missing: true     # объект без отсылки в тексте до него
+    manual_numbering: true    # «Рисунок 5» руками вместо {ref:id}
+    formula_invalid: true     # формула не компилируется (LaTeX→OMML)
+    diagram_invalid: true     # диаграмма не отрендерилась (kroki)
+    table_empty_cell: true    # пустая ячейка без прочерка «–»
+    table_name_missing: true  # таблица без названия; ключ {#id} обязателен всегда
+    table_too_small: true      # таблица < 2 граф или < 2 строк (6.8.1)
+    appendix_overflow: false  # ГОСТ 2.105 не ограничивает число приложений литерами так же жёстко
+    bib_format: true          # запись источника не по ГОСТ Р 7.0.100 / 7.0.108

@@ -1,0 +1,16 @@
+# Курсовая на базе ГОСТ 7.32: минимум источников — 10, а не 15.
+style:
+  name: coursework_10
+  description: "Курсовая по ГОСТ 7.32, минимум 10 источников"
+  version: 1
+  base: gost_7.32
+  constraints:
+    bibliography:
+      min_sources: 10
+  validation:
+    ref_unresolved: true
+    caption_missing: true
+    mention_missing: true
+    manual_numbering: true
+    table_empty_cell: true
+    bib_format: true

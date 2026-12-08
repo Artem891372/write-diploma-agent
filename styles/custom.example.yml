@@ -1,0 +1,81 @@
+# Пример кастомного стиля кафедры.
+# Скопируйте в styles/<имя>.yml и меняйте только нужное.
+# Полный формат — references/style-format.md.
+style:
+  name: kafedra_2026
+  description: "Методичка кафедры: поля 30/15/20/20, TNR 14, интервал 1,5"
+  version: 1
+  base: gost_7.32
+
+  defaults:
+    font: {family: "Times New Roman", size: 14, color: "#000000"}
+    typography:
+      nbsp_units: true
+      nbsp_initials: true
+      decimal_comma: true
+      dash_normalize: true
+      thin_space_thousands: true
+      quotes: ru
+      hyphenation: true
+
+  subtypes:
+    body:
+      align: justify
+      first_line: 1.25cm
+      line_spacing: 1.5
+      space_before: 0
+      space_after: 0
+
+    heading.1:
+      align: justify
+      first_line: 1.25cm
+      bold: true
+      numbered: true
+      line_spacing: 1.5
+      page_break_before: true
+      keep_with_next: true
+      hyphenation: false
+
+    heading.2:
+      inherit: "heading.1"
+      page_break_before: false
+      blank_before: 1
+      blank_after: 1
+
+    caption.table:
+      align: left
+      first_line: 0
+      line_spacing: 1.5
+      hyphenation: false
+      keep_with_next: true
+      blank_before: 1
+
+    caption.figure:
+      align: center
+      first_line: 0
+      line_spacing: 1.5
+      hyphenation: false
+
+    bib_entry:
+      align: justify
+      first_line: 1.25cm
+      line_spacing: 1.5
+
+  sections:
+    default_page:
+      size: A4
+      orientation: portrait
+      margins: {l: 30mm, r: 15mm, t: 20mm, b: 20mm}
+      number: {show: true, pos: bottom_center, start: 1, different_first: true}
+
+  constraints:
+    bibliography:
+      min_sources: 15
+
+  validation:
+    ref_unresolved: true
+    caption_missing: true
+    mention_missing: true
+    manual_numbering: true
+    table_empty_cell: true
+    bib_format: true
